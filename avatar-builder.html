@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;Avatar Creator&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body { font-family: Inter, sans-serif; text-align:center; margin:0; background:#f8f9ff; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>h2 { margin:16px 0 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#avatarPreview { width:200px; height:200px; border-radius:20px; background:#fff; margin:0 auto 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:0 4px 10px rgba(0,0,0,.1); display:flex; align-items:center; justify-content:center; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#avatarPreview img { width:180px; height:180px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>select, button { padding:8px 12px; border-radius:8px; border:1px solid #ccc; font-size:16px; margin:6px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button { background:#5C6BC0; color:#fff; cursor:pointer; border:none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button:hover { background:#3f51b5; }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h2&gt;Create Your Avatar&lt;/h2&gt;</p>
+<p class="p1">&lt;div id="avatarPreview"&gt;&lt;img id="avatarImg"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;select id="style"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="adventurer"&gt;Adventurer&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="avataaars"&gt;Avataaars&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="micah"&gt;Micah&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="bottts"&gt;Bottts&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;select id="skin"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="variant01"&gt;Light&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="variant02"&gt;Medium Light&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="variant03"&gt;Medium&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="variant04"&gt;Medium Dark&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;option value="variant05"&gt;Dark&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button id="doneBtn"&gt;Done&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const img = document.getElementById("avatarImg");</p>
+<p class="p1">const styleSel = document.getElementById("style");</p>
+<p class="p1">const skinSel = document.getElementById("skin");</p>
+<p class="p1">const doneBtn = document.getElementById("doneBtn");</p>
+<p class="p2"><br></p>
+<p class="p1">function updateAvatar(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const seed = Math.random().toString(36).substring(2,8);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const url = `https://api.dicebear.com/9.x/${styleSel.value}/svg?seed=${seed}&amp;skinColor=${skinSel.value}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.src = url;</p>
+<p class="p1">}</p>
+<p class="p1">updateAvatar();</p>
+<p class="p2"><br></p>
+<p class="p1">styleSel.onchange = updateAvatar;</p>
+<p class="p1">skinSel.onchange = updateAvatar;</p>
+<p class="p2"><br></p>
+<p class="p1">doneBtn.onclick = function(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.parent.postMessage({ type:"AVATAR_SELECTED", avatar: img.src }, "*");</p>
+<p class="p1">};</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
